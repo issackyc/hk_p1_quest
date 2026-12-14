@@ -1,0 +1,17 @@
+{
+  "name": "小一奇幻學園 HK P.1 Quest",
+  "short_name": "小一奇幻學園",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff9db",
+  "theme_color": "#ffb703",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

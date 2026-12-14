@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="小一奇幻學園" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <title>🌈 小一奇幻學園｜每日任務與挑戰樂園</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Decorative Floating Clouds & Stars -->
+  <div class="sky-decor" aria-hidden="true">
+    <span class="cloud c1">☁️</span>
+    <span class="cloud c2">☁️</span>
+    <span class="cloud c3">⭐</span>
+    <span class="cloud c4">🎈</span>
+  </div>
+
+  <!-- Confetti Celebration Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Global Top Bar -->
+  <header class="topbar" id="topbar">
+    <div class="brand-area" id="brand-home-btn">
+      <span class="brand-logo">🌈</span>
+      <span class="brand-title" id="academy-title">小一奇幻學園</span>
+    </div>
+
+    <div class="topbar-controls">
+      <!-- Student Stats Pills (shown when logged in) -->
+      <div class="user-stats-bar hidden" id="user-stats-bar">
+        <div class="user-chip" id="current-user-chip">
+          <span class="u-avatar" id="nav-avatar">🦁</span>
+          <span class="u-name" id="nav-name">樂樂</span>
+        </div>
+        <div class="currency-pill star-pill-top" title="累積經驗星星（解鎖大獎寶箱）">
+          <span>⭐</span>
+          <span id="nav-stars">0</span>
+        </div>
+        <div class="currency-pill coin-pill-top" title="金幣錢包（去獎勵商店換禮物）">
+          <span>🪙</span>
+          <span id="nav-coins">0</span>
+        </div>
+      </div>
+
+      <!-- Audio & Voice Controls -->
+      <button type="button" class="icon-toggle-btn" id="bgm-toggle-btn" title="開關輕鬆背景音樂">
+        🎵 <span class="btn-sub-lbl">音樂</span>
+      </button>
+      <button type="button" class="icon-toggle-btn active" id="tts-toggle-btn" title="開關廣東話／英文語音朗讀">
+        🔊 <span class="btn-sub-lbl">朗讀</span>
+      </button>
+
+      <!-- Admin Switcher / Staff Login / Logout -->
+      <button type="button" class="top-action-btn admin-btn hidden" id="goto-admin-btn">
+        🛠️ 管理後台
+      </button>
+      <button type="button" class="top-action-btn staff-login-trigger" id="staff-login-open-btn">
+        🔐 家長／老師後台
+      </button>
+      <button type="button" class="top-action-btn logout-btn hidden" id="logout-btn">
+        🚪 切換用戶
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Application Container -->
+  <main class="app-container" id="app-root">
+    <div class="loading-box">✨ 正在載入奇幻學園...</div>
+  </main>
+
+  <!-- Touch PIN Pad Modal for Primary 1 Students -->
+  <div class="modal-overlay hidden" id="pin-modal">
+    <div class="modal-card pin-card">
+      <button type="button" class="modal-close-btn" id="pin-close-btn" aria-label="關閉">✕</button>
+      <div class="pin-avatar-big" id="pin-modal-avatar">🦁</div>
+      <h2 class="pin-student-name" id="pin-modal-name">你好，樂樂！</h2>
+      <p class="pin-instruction">請點選你嘅 4 位小密碼 🔑</p>
+
+      <div class="pin-dots" id="pin-dots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <div class="pin-error-msg" id="pin-error-msg"></div>
+
+      <div class="pin-keypad" id="pin-keypad">
+        <button type="button" class="pin-key" data-digit="1"><span class="num">1</span><span class="ico">🍎</span></button>
+        <button type="button" class="pin-key" data-digit="2"><span class="num">2</span><span class="ico">🐥</span></button>
+        <button type="button" class="pin-key" data-digit="3"><span class="num">3</span><span class="ico">🐱</span></button>
+        <button type="button" class="pin-key" data-digit="4"><span class="num">4</span><span class="ico">🐶</span></button>
+        <button type="button" class="pin-key" data-digit="5"><span class="num">5</span><span class="ico">⭐</span></button>
+        <button type="button" class="pin-key" data-digit="6"><span class="num">6</span><span class="ico">🍓</span></button>
+        <button type="button" class="pin-key" data-digit="7"><span class="num">7</span><span class="ico">🐰</span></button>
+        <button type="button" class="pin-key" data-digit="8"><span class="num">8</span><span class="ico">🐼</span></button>
+        <button type="button" class="pin-key" data-digit="9"><span class="num">9</span><span class="ico">🦁</span></button>
+        <button type="button" class="pin-key clear-key" data-action="clear">重按</button>
+        <button type="button" class="pin-key" data-digit="0"><span class="num">0</span><span class="ico">🌈</span></button>
+        <button type="button" class="pin-key back-key" data-action="back">⌫</button>
+      </div>
+      <p class="pin-hint-text" id="pin-hint-text">💡 提示：初版體驗預設密碼係 <strong>1234</strong></p>
+    </div>
+  </div>
+
+  <!-- Admin / Teacher Login Modal -->
+  <div class="modal-overlay hidden" id="staff-modal">
+    <div class="modal-card staff-card">
+      <button type="button" class="modal-close-btn" id="staff-close-btn" aria-label="關閉">✕</button>
+      <div class="staff-icon">🔐</div>
+      <h2>家長／老師後台登入</h2>
+      <p class="staff-sub">只有具備管理權限的帳號可進入後台調整內容與用戶權限</p>
+      <form id="staff-login-form" class="staff-form">
+        <label>
+          <span>管理帳號</span>
+          <input type="text" id="staff-username" placeholder="例如：admin 或 teacher" required autocomplete="username" />
+        </label>
+        <label>
+          <span>登入密碼</span>
+          <input type="password" id="staff-password" placeholder="請輸入密碼" required autocomplete="current-password" />
+        </label>
+        <div class="pin-error-msg" id="staff-error-msg"></div>
+        <button type="submit" class="chunky-btn btn-primary full-w">登入管理後台</button>
+      </form>
+      <div class="demo-staff-hint">
+        預設超級管理員：<code>admin</code> / <code>admin123</code><br/>
+        預設老師協作員：<code>teacher</code> / <code>teacher123</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- Celebration / Toast Popup Modal -->
+  <div class="modal-overlay hidden" id="celebrate-modal">
+    <div class="modal-card celebrate-card">
+      <div class="celebrate-emoji" id="cel-emoji">🎉</div>
+      <h2 class="celebrate-title" id="cel-title">太棒了！</h2>
+      <div class="celebrate-body" id="cel-body"></div>
+      <button type="button" class="chunky-btn btn-sunny big-ok-btn" id="cel-ok-btn">好耶！繼續加油 ✨</button>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

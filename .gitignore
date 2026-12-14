@@ -1,0 +1,14 @@
+# Student data, backups, avatars & TTS cache (never commit binary/user data)
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+*.log
+.venv/
+venv/

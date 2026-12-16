@@ -24,6 +24,12 @@ from backend.expanded_banks_lang_math import (
 from backend.expanded_banks_gs import EXTRA_GS_200
 from backend.english_sentences_bank import ENGLISH_SENTENCES_90
 from backend.gs_new_games_bank import GS_HK_GUIDE_60, GS_SCIENCE_LAB_60
+from backend.gs_extra_100_bank import EXTRA_GS_DETECTIVE_34, EXTRA_GS_HK_GUIDE_33, EXTRA_GS_SCIENCE_LAB_33
+from backend.gs_extra_100_v2_bank import (
+    EXTRA_GS_DETECTIVE_34_V2,
+    EXTRA_GS_HK_GUIDE_33_V2,
+    EXTRA_GS_SCIENCE_LAB_33_V2,
+)
 from backend.new_games_pop_bank import MATH_BALANCE_60, MATH_CLOCK_60, ENGLISH_BINGO_60
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -683,9 +689,9 @@ def _run_migrations(cur: sqlite3.Cursor) -> None:
         ("chinese_radical", CHINESE_RADICAL_QUESTIONS + EXTRA_CHINESE_RADICALS, lambda d: f"{d.get('radical')}_{d.get('target_char')}_{d.get('mode', '')}"),
         ("english_phonics", ENGLISH_PHONICS_QUESTIONS + EXTRA_ENGLISH_PHONICS, lambda d: str(d.get("word", "")).lower()),
         ("english_sentence", ENGLISH_SENTENCES_90, lambda d: " ".join(d.get("segments", []))),
-        ("gs_detective", GS_DETECTIVE_QUESTIONS + EXTRA_GS_200, lambda d: d.get("item") or d.get("question") or ""),
-        ("gs_hk_guide", GS_HK_GUIDE_60, lambda d: str(d.get("prompt", "")).strip()),
-        ("gs_science_lab", GS_SCIENCE_LAB_60, lambda d: str(d.get("prompt", "")).strip()),
+        ("gs_detective", GS_DETECTIVE_QUESTIONS + EXTRA_GS_200 + EXTRA_GS_DETECTIVE_34 + EXTRA_GS_DETECTIVE_34_V2, lambda d: d.get("item") or d.get("question") or ""),
+        ("gs_hk_guide", GS_HK_GUIDE_60 + EXTRA_GS_HK_GUIDE_33 + EXTRA_GS_HK_GUIDE_33_V2, lambda d: str(d.get("prompt", "")).strip()),
+        ("gs_science_lab", GS_SCIENCE_LAB_60 + EXTRA_GS_SCIENCE_LAB_33 + EXTRA_GS_SCIENCE_LAB_33_V2, lambda d: str(d.get("prompt", "")).strip()),
         ("math_monster", MATH_MONSTER_BANK, lambda d: str(d.get("question", "")).strip()),
         ("math_market", MATH_MARKET_105, lambda d: str(d.get("uid") or d.get("prompt") or "").strip()),
         ("math_balance", MATH_BALANCE_60, lambda d: f"{d.get('left_text')}_{d.get('right_text')}"),

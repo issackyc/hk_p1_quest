@@ -127,9 +127,12 @@ export function renderAdminDashboard(container, currentUser, hooks = {}) {
       english_bingo: "🔤 🎯 Listening Bingo 聽音尋寶",
       chinese_sentence: "🀄 🚂 中文作句小火車",
       chinese_radical: "🀄 🪄 部首魔法師",
+      chinese_writing: "🀄 🖌️ 魔法筆順畫室",
+      chinese_measure: "🀄 🎈 量詞泡泡龍",
       gs_detective: "🌍 🔍 環保與生活小偵探",
       gs_hk_guide: "🌍 🗺️ 香港探索小導遊",
       gs_science_lab: "🌍 🔬 小小科學實驗室",
+      gs_sorting: "🌍 ♻️ 分類小超人",
     };
 
     box.innerHTML = `
@@ -418,9 +421,12 @@ export function renderAdminDashboard(container, currentUser, hooks = {}) {
       english_bingo: "🔤 必須過關：Listening Bingo 聽音尋寶",
       chinese_sentence: "🀄 必須過關：中文作句小火車",
       chinese_radical: "🀄 必須過關：部首魔法師",
+      chinese_writing: "🀄 必須過關：魔法筆順畫室",
+      chinese_measure: "🀄 必須過關：量詞泡泡龍",
       gs_detective: "🌍 必須過關：環保與生活小偵探",
       gs_hk_guide: "🌍 必須過關：香港探索小導遊",
       gs_science_lab: "🌍 必須過關：小小科學實驗室",
+      gs_sorting: "🌍 必須過關：分類小超人",
       any_game: "🎮 必須過關：任意網站遊戲",
     };
 
@@ -475,9 +481,12 @@ export function renderAdminDashboard(container, currentUser, hooks = {}) {
               <option value="english_bingo">🔤 必須過關：Listening Bingo 聽音尋寶</option>
               <option value="chinese_sentence">🀄 必須過關：中文作句小火車</option>
               <option value="chinese_radical">🀄 必須過關：部首魔法師</option>
+              <option value="chinese_writing">🀄 必須過關：魔法筆順畫室</option>
+              <option value="chinese_measure">🀄 必須過關：量詞泡泡龍</option>
               <option value="gs_detective">🌍 必須過關：環保與生活小偵探</option>
               <option value="gs_hk_guide">🌍 必須過關：香港探索小導遊</option>
               <option value="gs_science_lab">🌍 必須過關：小小科學實驗室</option>
+              <option value="gs_sorting">🌍 必須過關：分類小超人</option>
               <option value="any_game">🎮 必須過關：任意網站遊戲</option>
             </select>
           </div>
@@ -1084,6 +1093,12 @@ export function renderAdminDashboard(container, currentUser, hooks = {}) {
         summary = `${esc(q.data.emoji)} [${esc(q.data.mode || "導遊")}] <strong>${esc(q.data.prompt)}</strong> 👉 ${esc((q.data.choices || [])[q.data.answer_idx || 0] || "")}`;
       } else if (selectedGameId === "gs_science_lab") {
         summary = `${esc(q.data.emoji)} [${esc(q.data.exp_type || "實驗")}] <strong>${esc(q.data.prompt)}</strong> 👉 ${esc((q.data.choices || [])[q.data.answer_idx || 0] || "")}`;
+      } else if (selectedGameId === "chinese_writing") {
+        summary = `${esc(q.data.emoji || "🖌️")} <strong>${esc(q.data.char)}</strong>（${esc(q.data.word)}）· ${(q.data.strokes || []).length} 畫`;
+      } else if (selectedGameId === "chinese_measure") {
+        summary = `${esc(q.data.emoji || "🎈")} ${esc(q.data.prefix)} <strong>[${esc(q.data.answer)}]</strong> ${esc(q.data.noun)}`;
+      } else if (selectedGameId === "gs_sorting") {
+        summary = `${esc(q.data.emoji || "♻️")} [${esc(q.data.theme_title)}] <strong>${esc(q.data.item)}</strong> 👉 ${esc(q.data.answer_bin)}`;
       } else if (selectedGameId === "gs_detective") {
         summary =
           q.data.qtype === "recycle"

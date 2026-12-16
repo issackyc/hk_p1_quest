@@ -17,6 +17,9 @@ import { mountGsScienceLabGame } from "./gsScienceLab.js";
 import { mountMathBalanceGame } from "./mathBalance.js";
 import { mountMathClockGame } from "./mathClock.js";
 import { mountEnglishBingoGame } from "./englishBingo.js";
+import { mountChineseWritingGame } from "./chineseWriting.js";
+import { mountChineseMeasureGame } from "./chineseMeasure.js";
+import { mountGsSortingGame } from "./gsSorting.js";
 
 export const SUBJECT_META = {
   chinese: { key: "chinese", label: "🀄 中文科", short: "中文", cls: "subj-chinese" },
@@ -43,9 +46,12 @@ const GAME_PLUGINS = {
   english_bingo: { id: "english_bingo", mount: mountEnglishBingoGame },
   chinese_sentence: { id: "chinese_sentence", mount: mountChineseSentenceGame },
   chinese_radical: { id: "chinese_radical", mount: mountChineseRadicalGame },
+  chinese_writing: { id: "chinese_writing", mount: mountChineseWritingGame },
+  chinese_measure: { id: "chinese_measure", mount: mountChineseMeasureGame },
   gs_detective: { id: "gs_detective", mount: mountGsDetectiveGame },
   gs_hk_guide: { id: "gs_hk_guide", mount: mountGsHkGuideGame },
   gs_science_lab: { id: "gs_science_lab", mount: mountGsScienceLabGame },
+  gs_sorting: { id: "gs_sorting", mount: mountGsSortingGame },
 };
 
 export function registerGamePlugin(id, mountFn) {
@@ -85,6 +91,15 @@ function describeTierDetails(gameId, tierCfg, tierKey) {
   }
   if (gameId === "chinese_radical") {
     return `共 ${tierCfg.questions_count || 8} 題部首合成挑戰（答啱 ${tierCfg.pass_correct || 5} 題過關）`;
+  }
+  if (gameId === "chinese_writing") {
+    return `米字格筆順寫字 ${tierCfg.questions_count || 6} 字（寫好 ${tierCfg.pass_correct || 4} 字過關）`;
+  }
+  if (gameId === "chinese_measure") {
+    return `量詞泡泡龍 ${tierCfg.questions_count || 8} 題（答啱 ${tierCfg.pass_correct || 5} 題過關 · 粵語朗讀）`;
+  }
+  if (gameId === "gs_sorting") {
+    return `生活與科學快速分類 ${tierCfg.questions_count || 10} 張卡（分對 ${tierCfg.pass_correct || 7} 張過關）`;
   }
   if (gameId === "english_phonics") {
     return `聽音拼字 ${tierCfg.questions_count || 8} 題${tierCfg.show_phonics_hint !== false ? " · 附 Phonics 音節提示" : " · 進階無拼音提示"}`;

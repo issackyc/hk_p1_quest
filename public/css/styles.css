@@ -2519,3 +2519,195 @@ body.theme-ocean {
   transition: transform 0.1s, border-color 0.15s;
 }
 .avm-emoji-btn:hover { transform: scale(1.1); border-color: #6366f1; }
+
+
+/* ================= 3 NEW TOP GAMES (WRITING, MEASURE BUBBLES, SORTING) ================= */
+.cw-stage-card, .cm-stage-card, .gs-sort-stage {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  border: 3px solid #e2e8f0;
+  margin-top: 12px;
+}
+
+/* Magic Stroke Writing */
+.cw-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.cw-word-badge {
+  background: #fef3c7;
+  border: 2px solid #fbbf24;
+  color: #92400e;
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-weight: 800;
+}
+.cw-stroke-pill {
+  background: #eff6ff;
+  border: 2px solid #93c5fd;
+  color: #1d4ed8;
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-weight: 800;
+}
+.cw-hint-bar {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 10px 14px;
+  text-align: center;
+  font-weight: 800;
+  color: #334155;
+  margin-bottom: 14px;
+}
+.cw-canvas-wrap {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin: 0 auto 14px;
+  border: 4px solid #f59e0b;
+  border-radius: 22px;
+  background: #fffbeb;
+  box-shadow: inset 0 0 18px rgba(245, 158, 11, 0.14);
+  overflow: hidden;
+}
+.cw-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+.cw-magic-reveal {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: popBounce 0.45s ease;
+}
+.cw-reveal-emoji { font-size: 4.5rem; }
+.cw-reveal-word { font-size: 1.5rem; font-weight: 900; color: #059669; margin-top: 6px; }
+.cw-tools-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Measure Word Pop Bubbles */
+.cm-prompt-box {
+  background: linear-gradient(135deg, #f0f9ff, #eef2ff);
+  border: 2px solid #c7d2fe;
+  border-radius: 20px;
+  padding: 18px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+.cm-emoji { font-size: 3.4rem; margin-bottom: 6px; }
+.cm-phrase {
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cm-blank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  height: 52px;
+  padding: 0 12px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 3px dashed #6366f1;
+  color: #4f46e5;
+}
+.cm-blank.ok { border-style: solid; border-color: #10b981; background: #ecfdf5; color: #059669; }
+.cm-blank.fix { border-style: solid; border-color: #ef4444; background: #fef2f2; color: #dc2626; }
+.cm-sub { font-size: 0.9rem; font-weight: 800; color: #64748b; margin-top: 8px; }
+.cm-bubbles-arena {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  padding: 10px 4px;
+}
+.cm-bubble-btn {
+  height: 104px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.85);
+  font-size: 2rem;
+  font-weight: 900;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.14), inset 0 -6px 12px rgba(0, 0, 0, 0.12);
+  animation: floatBob 2.4s ease-in-out infinite;
+  transition: transform 0.12s;
+}
+.cm-bubble-btn:active { transform: scale(0.92); }
+.cm-b-blue { background: radial-gradient(circle at 30% 30%, #60a5fa, #2563eb); }
+.cm-b-pink { background: radial-gradient(circle at 30% 30%, #f472b6, #db2777); }
+.cm-b-amber { background: radial-gradient(circle at 30% 30%, #fbbf24, #d97706); }
+.cm-b-emerald { background: radial-gradient(circle at 30% 30%, #34d399, #059669); }
+
+/* GS Sorting Hero */
+.gs-sort-theme {
+  text-align: center;
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: #0369a1;
+  background: #e0f2fe;
+  padding: 8px 14px;
+  border-radius: 99px;
+  margin-bottom: 14px;
+}
+.gs-sort-card {
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+  border: 3px solid #fde68a;
+  border-radius: 22px;
+  padding: 22px 16px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+.gs-sort-emoji { font-size: 4rem; line-height: 1.1; margin-bottom: 8px; }
+.gs-sort-item { font-size: 1.5rem; font-weight: 900; color: #1e293b; }
+.gs-sort-sub { font-size: 0.9rem; font-weight: 800; color: #64748b; margin-top: 6px; }
+.gs-sort-bins {
+  display: grid;
+  gap: 12px;
+}
+.gs-sort-bins.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.gs-sort-bins.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.gs-sort-bin-btn {
+  background: #f8fafc;
+  border: 3px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 18px 12px;
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #1e293b;
+  box-shadow: 0 6px 0 #cbd5e1;
+  cursor: pointer;
+}
+.gs-sort-bin-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #cbd5e1; }
+.gs-sort-bin-btn.bin-blue { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; box-shadow: 0 6px 0 #2563eb; }
+.gs-sort-bin-btn.bin-yellow { background: #fefce8; border-color: #eab308; color: #a16207; box-shadow: 0 6px 0 #ca8a04; }
+.gs-sort-bin-btn.bin-brown { background: #fff7ed; border-color: #d97706; color: #9a3412; box-shadow: 0 6px 0 #b45309; }
+.gs-sort-bin-btn.bin-healthy, .gs-sort-bin-btn.bin-living { background: #ecfdf5; border-color: #10b981; color: #065f46; box-shadow: 0 6px 0 #059669; }
+.gs-sort-bin-btn.bin-junk { background: #fef2f2; border-color: #f87171; color: #991b1b; box-shadow: 0 6px 0 #dc2626; }
+
+@media (max-width: 520px) {
+  .cm-bubbles-arena { grid-template-columns: repeat(2, 1fr); }
+  .gs-sort-bins.cols-3 { grid-template-columns: 1fr; }
+}

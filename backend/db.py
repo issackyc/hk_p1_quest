@@ -30,6 +30,11 @@ from backend.gs_extra_100_v2_bank import (
     EXTRA_GS_HK_GUIDE_33_V2,
     EXTRA_GS_SCIENCE_LAB_33_V2,
 )
+from backend.three_top_games_bank import (
+    CHINESE_MEASURE_60,
+    CHINESE_WRITING_45,
+    GS_SORTING_60,
+)
 from backend.new_games_pop_bank import MATH_BALANCE_60, MATH_CLOCK_60, ENGLISH_BINGO_60
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -47,9 +52,12 @@ GAME_SUBJECT_MAP = {
     "english_bingo": "english",
     "chinese_sentence": "chinese",
     "chinese_radical": "chinese",
+    "chinese_writing": "chinese",
+    "chinese_measure": "chinese",
     "gs_detective": "gs",
     "gs_hk_guide": "gs",
     "gs_science_lab": "gs",
+    "gs_sorting": "gs",
 }
 
 DEFAULT_USER_DIFFICULTY_PREFS = {
@@ -215,6 +223,90 @@ def get_default_game_difficulty_presets(game_id: str) -> Dict[str, Any]:
                 "max_stage": 3,
                 "max_hints": 2,
                 "auto_speak_english": True,
+                "bonus_stars": 3,
+                "bonus_coins": 3,
+            },
+        }
+    if game_id == "chinese_writing":
+        return {
+            "easy": {
+                "label": "🌱 初階（獨體基礎漢字筆順 5字）",
+                "questions_count": 5,
+                "pass_correct": 3,
+                "max_stage": 1,
+                "show_stroke_guides": True,
+                "bonus_stars": 1,
+                "bonus_coins": 1,
+            },
+            "normal": {
+                "label": "⭐ 標準（常見合體漢字筆順 6字）",
+                "questions_count": 6,
+                "pass_correct": 4,
+                "max_stage": 2,
+                "show_stroke_guides": True,
+                "bonus_stars": 2,
+                "bonus_coins": 2,
+            },
+            "hard": {
+                "label": "🔥 高階（多筆畫進階漢字 8字）",
+                "questions_count": 8,
+                "pass_correct": 5,
+                "max_stage": 3,
+                "show_stroke_guides": False,
+                "bonus_stars": 3,
+                "bonus_coins": 3,
+            },
+        }
+    if game_id == "chinese_measure":
+        return {
+            "easy": {
+                "label": "🌱 初階（小一常用量詞泡泡 6題）",
+                "questions_count": 6,
+                "pass_correct": 4,
+                "max_stage": 1,
+                "bonus_stars": 1,
+                "bonus_coins": 1,
+            },
+            "normal": {
+                "label": "⭐ 標準（進階動物與物品量詞 8題）",
+                "questions_count": 8,
+                "pass_correct": 5,
+                "max_stage": 2,
+                "bonus_stars": 2,
+                "bonus_coins": 2,
+            },
+            "hard": {
+                "label": "🔥 高階（書面語精準量詞搭配 10題）",
+                "questions_count": 10,
+                "pass_correct": 7,
+                "max_stage": 3,
+                "bonus_stars": 3,
+                "bonus_coins": 3,
+            },
+        }
+    if game_id == "gs_sorting":
+        return {
+            "easy": {
+                "label": "🌱 初階（健康食物與生物分類 8張卡）",
+                "questions_count": 8,
+                "pass_correct": 5,
+                "max_stage": 1,
+                "bonus_stars": 1,
+                "bonus_coins": 1,
+            },
+            "normal": {
+                "label": "⭐ 標準（三色回收與陸海空分類 10張卡）",
+                "questions_count": 10,
+                "pass_correct": 7,
+                "max_stage": 2,
+                "bonus_stars": 2,
+                "bonus_coins": 2,
+            },
+            "hard": {
+                "label": "🔥 高階（晝夜習性與導電體分類 12張卡）",
+                "questions_count": 12,
+                "pass_correct": 8,
+                "max_stage": 3,
                 "bonus_stars": 3,
                 "bonus_coins": 3,
             },
@@ -579,6 +671,9 @@ def _run_migrations(cur: sqlite3.Cursor) -> None:
 
     new_game_defs = [
         ("chinese_radical", "chinese", "部首魔法師", "配對正確偏旁部首合成漢字，施展識字小魔法！", "🪄"),
+        ("chinese_writing", "chinese", "魔法筆順畫室", "用手指喺米字格沿發光軌跡寫出正確筆順，變出實物魔法圖案！", "🖌️"),
+        ("chinese_measure", "chinese", "量詞泡泡龍", "戳破彩色飄浮量詞泡泡，配合廣東話真人朗讀學好量詞搭配！", "🎈"),
+        ("gs_sorting", "gs", "分類小超人", "將食物、動物、環保回收物同導電體快速投入正確分類籃子！", "♻️"),
         ("english_phonics", "english", "Phonics 拼字小火箭", "聽英文標準發音，點選字母積木拼出單字發射小火箭！", "🚀"),
         ("english_sentence", "english", "英文作句小火車", "點選英文單字卡裝上火車車廂，排出完整通順英文句子！", "🚃"),
         ("math_market", "math", "超級市場小老闆", "點選香港硬幣同紙幣完成付款與找贖，做個精明小老闆！", "🛒"),
@@ -687,6 +782,9 @@ def _run_migrations(cur: sqlite3.Cursor) -> None:
     # 7. Ensure question banks for all subject games are populated idempotently
     for gid, bank, key_fn in [
         ("chinese_radical", CHINESE_RADICAL_QUESTIONS + EXTRA_CHINESE_RADICALS, lambda d: f"{d.get('radical')}_{d.get('target_char')}_{d.get('mode', '')}"),
+        ("chinese_writing", CHINESE_WRITING_45, lambda d: str(d.get("char", "")).strip()),
+        ("chinese_measure", CHINESE_MEASURE_60, lambda d: f"{d.get('prefix')}_{d.get('noun')}_{d.get('answer')}"),
+        ("gs_sorting", GS_SORTING_60, lambda d: f"{d.get('theme_key')}_{d.get('item')}"),
         ("english_phonics", ENGLISH_PHONICS_QUESTIONS + EXTRA_ENGLISH_PHONICS, lambda d: str(d.get("word", "")).lower()),
         ("english_sentence", ENGLISH_SENTENCES_90, lambda d: " ".join(d.get("segments", []))),
         ("gs_detective", GS_DETECTIVE_QUESTIONS + EXTRA_GS_200 + EXTRA_GS_DETECTIVE_34 + EXTRA_GS_DETECTIVE_34_V2, lambda d: d.get("item") or d.get("question") or ""),

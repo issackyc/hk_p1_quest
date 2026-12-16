@@ -41,7 +41,13 @@ export function mountEnglishBingoGame(container, gamePayload, callbacks) {
   const maxStage = Number(cfg.max_stage || (difficulty === "easy" ? 1 : difficulty === "normal" ? 2 : 3));
   const showWordLabel = cfg.show_word_label !== undefined ? Boolean(cfg.show_word_label) : difficulty !== "hard";
 
-  let pool = (gamePayload.questions || []).filter((q) => (q.stage || 1) <= maxStage).map((q) => q.data);
+  let pool = (gamePayload.questions || []).filter((q) => (q.stage || 1) <= maxStage);
+  if (difficulty === "hard") {
+    const s3 = pool.filter((q) => (q.stage || 1) >= 3);
+    if (s3.length >= 9) pool = s3;
+    else pool = pool.sort((a, b) => (b.stage || 1) - (a.stage || 1));
+  }
+  pool = pool.map((q) => q.data);
   if (pool.length < 9) pool = (gamePayload.questions || []).map((q) => q.data);
 
   let roundIdx = 0;

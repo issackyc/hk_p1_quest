@@ -34,6 +34,10 @@ export function mountEnglishMatchGame(container, gamePayload, callbacks) {
       emoji: q.data.emoji || "🍎",
     }));
 
+  if (difficulty === "hard") {
+    rawQuestions = shuffle(rawQuestions).sort((a, b) => b.stage - a.stage);
+  }
+
   // If filtered tier has too few words, fall back to full list
   if (rawQuestions.length < pairsPerRound && (gamePayload.questions || []).length >= pairsPerRound) {
     rawQuestions = (gamePayload.questions || []).map((q, idx) => ({

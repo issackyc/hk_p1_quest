@@ -94,11 +94,11 @@ def get_default_game_difficulty_presets(game_id: str) -> Dict[str, Any]:
                 "bonus_coins": 2,
             },
             "hard": {
-                "label": "🔥 高階（雙位數相乘挑戰）",
+                "label": "🔥 高階（雙位數相乘與混合運算 24題 · 85%過關）",
                 "mode": "mixed",
-                "stages": 3,
+                "stages": 4,
                 "questions_per_stage": 6,
-                "pass_accuracy": 0.7,
+                "pass_accuracy": 0.85,
                 "show_visual_hint": False,
                 "bonus_stars": 3,
                 "bonus_coins": 3,
@@ -125,9 +125,9 @@ def get_default_game_difficulty_presets(game_id: str) -> Dict[str, Any]:
                 "bonus_coins": 2,
             },
             "hard": {
-                "label": "🔥 高階（進階生字 8對×3關）",
-                "rounds": 3,
-                "pairs_per_round": 8,
+                "label": "🔥 高階（進階生字 10對×4關 = 40對）",
+                "rounds": 4,
+                "pairs_per_round": 10,
                 "max_stage": 3,
                 "auto_speak_english": True,
                 "bonus_stars": 3,
@@ -153,9 +153,9 @@ def get_default_game_difficulty_presets(game_id: str) -> Dict[str, Any]:
                 "bonus_coins": 2,
             },
             "hard": {
-                "label": "🔥 高階（形近部首辨析 10題）",
-                "questions_count": 10,
-                "pass_correct": 7,
+                "label": "🔥 高階（形近部首深度辨析 15題 · 80%過關）",
+                "questions_count": 15,
+                "pass_correct": 12,
                 "max_stage": 3,
                 "bonus_stars": 3,
                 "bonus_coins": 3,
@@ -184,11 +184,11 @@ def get_default_game_difficulty_presets(game_id: str) -> Dict[str, Any]:
                 "bonus_coins": 2,
             },
             "hard": {
-                "label": "🔥 高階（長單字進階拼字 10題）",
-                "questions_count": 10,
-                "pass_correct": 7,
+                "label": "🔥 高階（長單字無提示聽音拼寫 15題）",
+                "questions_count": 15,
+                "pass_correct": 12,
                 "max_stage": 3,
-                "max_hints": 2,
+                "max_hints": 0,
                 "show_phonics_hint": False,
                 "bonus_stars": 3,
                 "bonus_coins": 3,
@@ -217,11 +217,11 @@ def get_default_game_difficulty_presets(game_id: str) -> Dict[str, Any]:
                 "bonus_coins": 2,
             },
             "hard": {
-                "label": "🔥 高階（英文進階長句 10題）",
-                "questions_count": 10,
-                "pass_correct": 7,
+                "label": "🔥 高階（英文無提示長句重組 15題）",
+                "questions_count": 15,
+                "pass_correct": 12,
                 "max_stage": 3,
-                "max_hints": 2,
+                "max_hints": 0,
                 "auto_speak_english": True,
                 "bonus_stars": 3,
                 "bonus_coins": 3,
@@ -248,9 +248,9 @@ def get_default_game_difficulty_presets(game_id: str) -> Dict[str, Any]:
                 "bonus_coins": 2,
             },
             "hard": {
-                "label": "🔥 高階（多筆畫進階漢字 8字）",
-                "questions_count": 8,
-                "pass_correct": 5,
+                "label": "🔥 高階（無虛線導引多筆畫漢字 12字）",
+                "questions_count": 12,
+                "pass_correct": 10,
                 "max_stage": 3,
                 "show_stroke_guides": False,
                 "bonus_stars": 3,
@@ -276,9 +276,9 @@ def get_default_game_difficulty_presets(game_id: str) -> Dict[str, Any]:
                 "bonus_coins": 2,
             },
             "hard": {
-                "label": "🔥 高階（書面語精準量詞搭配 10題）",
-                "questions_count": 10,
-                "pass_correct": 7,
+                "label": "🔥 高階（書面語精準量詞搭配 15題 · 80%過關）",
+                "questions_count": 15,
+                "pass_correct": 12,
                 "max_stage": 3,
                 "bonus_stars": 3,
                 "bonus_coins": 3,
@@ -303,9 +303,9 @@ def get_default_game_difficulty_presets(game_id: str) -> Dict[str, Any]:
                 "bonus_coins": 2,
             },
             "hard": {
-                "label": "🔥 高階（晝夜習性與導電體分類 12張卡）",
-                "questions_count": 12,
-                "pass_correct": 8,
+                "label": "🔥 高階（晝夜習性與導電體極速分類 16張卡）",
+                "questions_count": 16,
+                "pass_correct": 13,
                 "max_stage": 3,
                 "bonus_stars": 3,
                 "bonus_coins": 3,
@@ -332,9 +332,9 @@ def get_default_game_difficulty_presets(game_id: str) -> Dict[str, Any]:
                 "bonus_coins": 2,
             },
             "hard": {
-                "label": "🔥 高階（乘加混合天平挑戰 10題）",
-                "questions_count": 10,
-                "pass_correct": 7,
+                "label": "🔥 高階（乘加混合天平極限挑戰 15題）",
+                "questions_count": 15,
+                "pass_correct": 12,
                 "max_stage": 3,
                 "show_visual_dots": False,
                 "bonus_stars": 3,
@@ -364,9 +364,9 @@ def get_default_game_difficulty_presets(game_id: str) -> Dict[str, Any]:
                 "bonus_coins": 2,
             },
             "hard": {
-                "label": "🔥 高階（精確分鐘與經過時間 10題）",
-                "questions_count": 10,
-                "pass_correct": 7,
+                "label": "🔥 高階（精確分鐘與經過時間 15題 · 80%過關）",
+                "questions_count": 15,
+                "pass_correct": 12,
                 "max_stage": 3,
                 "minute_step": 1,
                 "show_digital_helper": False,
@@ -395,9 +395,9 @@ def get_default_game_difficulty_presets(game_id: str) -> Dict[str, Any]:
                 "bonus_coins": 2,
             },
             "hard": {
-                "label": "🔥 高階（純聽力生活短句 Bingo 2局）",
-                "rounds": 2,
-                "calls_per_round": 7,
+                "label": "🔥 高階（純聽力長句 Bingo 3局 × 8題）",
+                "rounds": 3,
+                "calls_per_round": 8,
                 "max_stage": 3,
                 "show_word_label": False,
                 "bonus_stars": 3,
@@ -425,9 +425,9 @@ def get_default_game_difficulty_presets(game_id: str) -> Dict[str, Any]:
                 "bonus_coins": 2,
             },
             "hard": {
-                "label": "🔥 高階（多件乘法、5毫與 $100 找贖 10題）",
-                "questions_count": 10,
-                "pass_correct": 7,
+                "label": "🔥 高階（多件乘法、5毫與 $100 找贖 15題）",
+                "questions_count": 15,
+                "pass_correct": 12,
                 "max_stage": 3,
                 "market_mode": "cents_and_bills",
                 "bonus_stars": 3,
@@ -453,9 +453,9 @@ def get_default_game_difficulty_presets(game_id: str) -> Dict[str, Any]:
                 "bonus_coins": 2,
             },
             "hard": {
-                "label": "🔥 高階（香港自然地理與節日非遺 10題）",
-                "questions_count": 10,
-                "pass_correct": 7,
+                "label": "🔥 高階（香港自然地理與節日非遺 15題）",
+                "questions_count": 15,
+                "pass_correct": 12,
                 "max_stage": 3,
                 "bonus_stars": 3,
                 "bonus_coins": 3,
@@ -480,9 +480,9 @@ def get_default_game_difficulty_presets(game_id: str) -> Dict[str, Any]:
                 "bonus_coins": 2,
             },
             "hard": {
-                "label": "🔥 高階（物理力學、天文與水循環 10題）",
-                "questions_count": 10,
-                "pass_correct": 7,
+                "label": "🔥 高階（物理力學、天文與水循環 15題）",
+                "questions_count": 15,
+                "pass_correct": 12,
                 "max_stage": 3,
                 "bonus_stars": 3,
                 "bonus_coins": 3,
@@ -507,9 +507,9 @@ def get_default_game_difficulty_presets(game_id: str) -> Dict[str, Any]:
                 "bonus_coins": 2,
             },
             "hard": {
-                "label": "🔥 高階（香港生活與自然科學 10題）",
-                "questions_count": 10,
-                "pass_correct": 7,
+                "label": "🔥 高階（香港生活與自然科學 15題 · 80%過關）",
+                "questions_count": 15,
+                "pass_correct": 12,
                 "max_stage": 3,
                 "bonus_stars": 3,
                 "bonus_coins": 3,
@@ -538,11 +538,11 @@ def get_default_game_difficulty_presets(game_id: str) -> Dict[str, Any]:
             "bonus_coins": 2,
         },
         "hard": {
-            "label": "🔥 高階（小作家複句 10題）",
-            "questions_count": 10,
-            "pass_correct": 7,
+            "label": "🔥 高階（無提示小作家複句 15題 · 80%過關）",
+            "questions_count": 15,
+            "pass_correct": 12,
             "max_stage": 3,
-            "max_hints": 2,
+            "max_hints": 0,
             "auto_speak_cantonese": True,
             "bonus_stars": 3,
             "bonus_coins": 3,
@@ -874,6 +874,28 @@ def _run_migrations(cur: sqlite3.Cursor) -> None:
         cur.execute("UPDATE quests SET star_reward = 100, coin_reward = 100 WHERE period = 'monthly'")
         cur.execute(
             "INSERT OR REPLACE INTO settings (key, value_json) VALUES ('quest_rewards_v2_migrated', '1')"
+        )
+
+    # 10. One-time migration: Upgrade 'hard' presets across all 16 games
+    migrated_hard = cur.execute("SELECT value_json FROM settings WHERE key = 'hard_tier_v2_upgraded'").fetchone()
+    if not migrated_hard:
+        for g in cur.execute("SELECT game_id, config_json FROM game_configs").fetchall():
+            gid = g["game_id"]
+            try:
+                cfg = json.loads(g["config_json"])
+            except Exception:
+                cfg = {}
+            presets = cfg.get("difficulty_presets") or {}
+            default_hard = get_default_game_difficulty_presets(gid).get("hard")
+            if default_hard:
+                presets["hard"] = default_hard
+                cfg["difficulty_presets"] = presets
+                cur.execute(
+                    "UPDATE game_configs SET config_json = ? WHERE game_id = ?",
+                    (json.dumps(cfg, ensure_ascii=False), gid),
+                )
+        cur.execute(
+            "INSERT OR REPLACE INTO settings (key, value_json) VALUES ('hard_tier_v2_upgraded', '1')"
         )
 
 

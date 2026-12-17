@@ -17,6 +17,7 @@ import { mountGsScienceLabGame } from "./gsScienceLab.js";
 import { mountMathBalanceGame } from "./mathBalance.js";
 import { mountMathClockGame } from "./mathClock.js";
 import { mountEnglishBingoGame } from "./englishBingo.js";
+import { mountEnglishStoryGame } from "./englishStory.js";
 import { mountChineseWritingGame } from "./chineseWriting.js";
 import { mountChineseMeasureGame } from "./chineseMeasure.js";
 import { mountGsSortingGame } from "./gsSorting.js";
@@ -44,6 +45,7 @@ const GAME_PLUGINS = {
   english_phonics: { id: "english_phonics", mount: mountEnglishPhonicsGame },
   english_sentence: { id: "english_sentence", mount: mountEnglishSentenceGame },
   english_bingo: { id: "english_bingo", mount: mountEnglishBingoGame },
+  english_story: { id: "english_story", mount: mountEnglishStoryGame },
   chinese_sentence: { id: "chinese_sentence", mount: mountChineseSentenceGame },
   chinese_radical: { id: "chinese_radical", mount: mountChineseRadicalGame },
   chinese_writing: { id: "chinese_writing", mount: mountChineseWritingGame },
@@ -123,6 +125,11 @@ function describeTierDetails(gameId, tierCfg, tierKey) {
   }
   if (gameId === "english_bingo") {
     return `聽英文尋寶 ${tierCfg.rounds || 2} 局 3×3 Bingo（每局 ${tierCfg.calls_per_round || 6} 題）`;
+  }
+  if (gameId === "english_story") {
+    const sCount = tierCfg.stories_count || 2;
+    const qPer = tierCfg.questions_per_story || 3;
+    return `聽英文小故事 ${sCount} 篇（共 ${sCount * qPer} 條理解題，答啱 ${tierCfg.pass_correct || 4} 題過關）`;
   }
   if (gameId === "gs_hk_guide") {
     return `香港地標交通、天氣穿衣與健康餐盤共 ${tierCfg.questions_count || 8} 站（答啱 ${tierCfg.pass_correct || 5} 站過關）`;

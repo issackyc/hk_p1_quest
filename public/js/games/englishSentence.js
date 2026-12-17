@@ -128,7 +128,6 @@ export function mountEnglishSentenceGame(container, gamePayload, callbacks) {
           <div style="display:flex; justify-content:center; align-items:center; gap:10px; margin-top:6px; flex-wrap:wrap;">
             <h3 style="font-size:1.25rem; font-weight:900; color:#1e3a8a;">中文意思提示：${q.hint}</h3>
             <button type="button" class="speak-mini-btn" id="es-speak-zh" title="廣東話讀提示">🔊</button>
-            <button type="button" class="mini-btn primary" id="es-speak-en" style="padding:6px 12px; font-size:0.88rem;">🎧 聽英文整句讀音</button>
           </div>
         </div>
 
@@ -169,10 +168,6 @@ export function mountEnglishSentenceGame(container, gamePayload, callbacks) {
 
     container.querySelector("#es-speak-zh").addEventListener("click", () => {
       speakText(q.hint, "zh-HK");
-    });
-
-    container.querySelector("#es-speak-en").addEventListener("click", () => {
-      speakText(joinEnglishSegments(q.segments), "en-GB");
     });
 
     const trainZone = container.querySelector("#es-train-zone");

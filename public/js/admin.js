@@ -479,6 +479,7 @@ export function renderAdminDashboard(container, currentUser, hooks = {}) {
               <option value="english_phonics">🔤 必須過關：Phonics 拼字小火箭</option>
               <option value="english_sentence">🔤 必須過關：英文作句小火車</option>
               <option value="english_bingo">🔤 必須過關：Listening Bingo 聽音尋寶</option>
+              <option value="english_story">🔤 必須過關：英文小故事劇場</option>
               <option value="chinese_sentence">🀄 必須過關：中文作句小火車</option>
               <option value="chinese_radical">🀄 必須過關：部首魔法師</option>
               <option value="chinese_writing">🀄 必須過關：魔法筆順畫室</option>
@@ -1089,6 +1090,10 @@ export function renderAdminDashboard(container, currentUser, hooks = {}) {
         summary = `${esc(q.data.emoji || "🕐")} [${esc(q.data.mode)}] <strong>${esc(q.data.prompt)}</strong> 👉 <strong>${hh}:${mm}</strong>`;
       } else if (selectedGameId === "english_bingo") {
         summary = `${esc(q.data.emoji || "🎯")} <strong>${esc(q.data.word)}</strong>（${esc(q.data.hint_zh || "")}）｜ 🔊 <code>${esc(q.data.speak_text || "")}</code>`;
+      } else if (selectedGameId === "english_story") {
+        const sLen = (q.data.sentences || []).length;
+        const qLen = (q.data.questions || []).length;
+        summary = `${esc(q.data.emoji || "📖")} <strong>${esc(q.data.title_en)}</strong>（${esc(q.data.title_zh || "")}）· ${sLen} 句 · ${qLen} 題理解`;
       } else if (selectedGameId === "gs_hk_guide") {
         summary = `${esc(q.data.emoji)} [${esc(q.data.mode || "導遊")}] <strong>${esc(q.data.prompt)}</strong> 👉 ${esc((q.data.choices || [])[q.data.answer_idx || 0] || "")}`;
       } else if (selectedGameId === "gs_science_lab") {

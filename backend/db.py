@@ -36,6 +36,7 @@ from backend.three_top_games_bank import (
     GS_SORTING_60,
 )
 from backend.new_games_pop_bank import MATH_BALANCE_60, MATH_CLOCK_60, ENGLISH_BINGO_60
+from backend.english_story_bank import ENGLISH_STORY_24
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE_DIR, "data")
@@ -50,6 +51,7 @@ GAME_SUBJECT_MAP = {
     "english_phonics": "english",
     "english_sentence": "english",
     "english_bingo": "english",
+    "english_story": "english",
     "chinese_sentence": "chinese",
     "chinese_radical": "chinese",
     "chinese_writing": "chinese",
@@ -404,6 +406,42 @@ def get_default_game_difficulty_presets(game_id: str) -> Dict[str, Any]:
                 "bonus_coins": 3,
             },
         }
+    if game_id == "english_story":
+        return {
+            "easy": {
+                "label": "🌱 初階（生活短故事 2篇 · 附英文＋中文翻譯）",
+                "stories_count": 2,
+                "questions_per_story": 2,
+                "pass_correct": 3,
+                "max_stage": 1,
+                "show_english_default": True,
+                "show_chinese_default": True,
+                "bonus_stars": 1,
+                "bonus_coins": 1,
+            },
+            "normal": {
+                "label": "⭐ 標準（趣味故事 2篇 · 附英文原文）",
+                "stories_count": 2,
+                "questions_per_story": 3,
+                "pass_correct": 4,
+                "max_stage": 2,
+                "show_english_default": True,
+                "show_chinese_default": False,
+                "bonus_stars": 2,
+                "bonus_coins": 2,
+            },
+            "hard": {
+                "label": "🔥 高階（純聽力進階故事 3篇 · 共9題）",
+                "stories_count": 3,
+                "questions_per_story": 3,
+                "pass_correct": 6,
+                "max_stage": 3,
+                "show_english_default": False,
+                "show_chinese_default": False,
+                "bonus_stars": 3,
+                "bonus_coins": 3,
+            },
+        }
     if game_id == "math_market":
         return {
             "easy": {
@@ -680,6 +718,7 @@ def _run_migrations(cur: sqlite3.Cursor) -> None:
         ("math_balance", "math", "天平數字怪獸", "放上正確數字砝碼或符號，幫可愛怪獸令天平兩邊平衡！", "⚖️"),
         ("math_clock", "math", "魔法時鐘小達人", "親手撥動長短針睇時間，挑戰整點、半點同經過時間！", "🕐"),
         ("english_bingo", "english", "Listening Bingo 聽音尋寶", "聽英文標準發音在 3×3 圖卡尋寶，連成一線即中 BINGO！", "🎯"),
+        ("english_story", "english", "英文小故事劇場", "聽生動英式英語小故事、點生字學發音，挑戰聽力理解題！", "📖"),
         ("gs_detective", "gs", "環保與生活小偵探", "香港三色回收箱分類＋健康生活與自然科學大挑戰！", "🌍"),
         ("gs_hk_guide", "gs", "香港探索小導遊", "帶可愛動物遊香港地標、搭特色交通、配健康餐盤與睇天氣著衫！", "🗺️"),
         ("gs_science_lab", "gs", "小小科學實驗室", "動手測試磁石吸唔吸、水中浮定沉，探索人體、光影與宇宙奧秘！", "🔬"),
@@ -795,6 +834,7 @@ def _run_migrations(cur: sqlite3.Cursor) -> None:
         ("math_balance", MATH_BALANCE_60, lambda d: f"{d.get('left_text')}_{d.get('right_text')}"),
         ("math_clock", MATH_CLOCK_60, lambda d: f"{d.get('mode')}_{d.get('target_h')}_{d.get('target_m')}_{d.get('prompt')}"),
         ("english_bingo", ENGLISH_BINGO_60, lambda d: str(d.get("word", "")).strip().lower()),
+        ("english_story", ENGLISH_STORY_24, lambda d: str(d.get("title_en", "")).strip().lower()),
     ]:
         existing_keys = set()
         for r in cur.execute("SELECT prompt_json FROM game_questions WHERE game_id = ?", (gid,)).fetchall():

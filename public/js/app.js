@@ -434,6 +434,7 @@ function renderStudentPortal() {
     openAvatarPickerModal();
   });
 
+  let lastPetMsgIdx = -1;
   document.getElementById("pet-companion-btn").addEventListener("click", (e) => {
     const btn = e.currentTarget;
     const rect = btn.getBoundingClientRect();
@@ -444,8 +445,16 @@ function renderStudentPortal() {
       "你今日表現超棒！",
       "儲多啲星星我就可以進化啦！",
       "我陪你一齊完成挑戰！",
+      "你越嚟越叻呀，繼續努力！",
+      "唔使驚答錯，慢慢諗一定得！",
+      "每一次練習都會令你更強大！",
+      "今日你係最叻嘅小勇士！",
+      "一齊向滿分進發啦，我撐你！",
     ];
-    const msg = msgs[Math.floor(Math.random() * msgs.length)];
+    let idx = Math.floor(Math.random() * msgs.length);
+    if (idx === lastPetMsgIdx) idx = (idx + 1) % msgs.length;
+    lastPetMsgIdx = idx;
+    const msg = msgs[idx];
     spawnFloatingText(btn, `${pet.emoji} ${msg}`, "#d97706");
     speakText(msg, "zh-HK");
   });

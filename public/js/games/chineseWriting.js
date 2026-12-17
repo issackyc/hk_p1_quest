@@ -342,7 +342,7 @@ export function mountChineseWritingGame(container, gamePayload, callbacks) {
     container.innerHTML = `
       <div class="game-shell">
         <div class="game-topbar">
-          <button type="button" class="game-back-btn" id="cw-quit">⬅️ 返回</button>
+          <button type="button" class="chunky-btn btn-gray" id="cw-quit">⬅ 返回學園</button>
           <div class="game-progress-wrap">
             <div class="game-progress-text">
               <span>🖌️ 魔法筆順畫室 <span class="diff-inline-tag">${esc(diffBadge)}</span></span>

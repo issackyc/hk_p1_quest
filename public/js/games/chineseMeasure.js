@@ -124,7 +124,7 @@ export function mountChineseMeasureGame(container, gamePayload, callbacks) {
     container.innerHTML = `
       <div class="game-shell">
         <div class="game-topbar">
-          <button type="button" class="game-back-btn" id="cm-quit">⬅️ 返回</button>
+          <button type="button" class="chunky-btn btn-gray" id="cm-quit">⬅ 返回學園</button>
           <div class="game-progress-wrap">
             <div class="game-progress-text">
               <span>🎈 量詞泡泡龍 <span class="diff-inline-tag">${esc(diffBadge)}</span></span>

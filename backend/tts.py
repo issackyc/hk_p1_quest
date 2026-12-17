@@ -8,6 +8,7 @@ Falls back gracefully (returns None) if offline or synthesis fails.
 import asyncio
 import hashlib
 import os
+import re
 import threading
 from typing import Optional, Tuple
 
@@ -20,8 +21,8 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TTS_CACHE_DIR = os.path.join(BASE_DIR, "data", "tts_cache")
 
 VOICE_PROFILES = {
-    "zh": ("zh-HK-HiuGaaiNeural", "+0%"),
-    "en": ("en-GB-SoniaNeural", "-10%"),
+    "zh": ("zh-HK-HiuGaaiNeural", "+25%"),
+    "en": ("en-GB-SoniaNeural", "+0%"),
 }
 
 _locks_guard = threading.Lock()
@@ -52,8 +53,25 @@ async def _synth_async(text: str, voice: str, rate: str, tmp_path: str) -> None:
     await asyncio.wait_for(comm.save(tmp_path), timeout=10.0)
 
 
+_EMOJI_RE = re.compile(
+    "["
+    "\U0001F000-\U0001FAFF"
+    "\U00002600-\U000027BF"
+    "\U00002300-\U000023FF"
+    "\U00002B00-\U00002BFF"
+    "\uFE0E\uFE0F\u200D\u20E3"
+    "]+",
+    flags=re.UNICODE,
+)
+
+
+def strip_emojis(text: str) -> str:
+    cleaned = _EMOJI_RE.sub("", text or "")
+    return re.sub(r"\s{2,}", " ", cleaned).strip()
+
+
 def get_tts_mp3(text: str, lang: str = "zh-HK") -> Optional[bytes]:
-    clean = (text or "").strip()
+    clean = strip_emojis(text)
     if not clean or len(clean) > 400:
         return None
     if edge_tts is None:

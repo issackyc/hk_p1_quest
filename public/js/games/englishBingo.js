@@ -204,7 +204,7 @@ export function mountEnglishBingoGame(container, gamePayload, callbacks) {
     container.innerHTML = `
       <div class="game-shell">
         <div class="game-topbar">
-          <button type="button" class="game-back-btn" id="eb-quit">⬅️ 返回</button>
+          <button type="button" class="chunky-btn btn-gray" id="eb-quit">⬅ 返回學園</button>
           <div class="game-progress-wrap">
             <div class="game-progress-text">
               <span>🎯 Listening Bingo 聽音尋寶 <span class="diff-inline-tag">${esc(diffBadge)}</span></span>

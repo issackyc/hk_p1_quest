@@ -188,34 +188,72 @@ function pickBestVoice(voices, patterns) {
   return null;
 }
 
-function speakWebSpeechFallback(text, lang = "zh-HK") {
-  if (!ttsEnabled || !text || !("speechSynthesis" in window)) return;
+function stripEmojis(text) {
+  return String(text || "")
+    .replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\uFE0E\uFE0F\u200D\u20E3]/gu, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+function speakWebSpeechFallback(text, lang = "zh-HK", options = {}) {
+  const clean = stripEmojis(text);
+  if (!ttsEnabled || !clean || !("speechSynthesis" in window)) {
+    if (typeof options.onEnd === "function") options.onEnd();
+    return;
+  }
   try {
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
+    const utter = new SpeechSynthesisUtterance(clean);
     const voices = window.speechSynthesis.getVoices() || [];
+    const speedScale = Number(options.playbackRate) || 1.0;
 
     if (lang.startsWith("zh")) {
       const hkVoice = pickBestVoice(voices, [/zh[-_]HK|yue/i, /zh[-_]TW/i, /^zh/i]);
       if (hkVoice) utter.voice = hkVoice;
       utter.lang = hkVoice ? hkVoice.lang : "zh-HK";
-      utter.rate = 1.0;
+      utter.rate = 1.25 * speedScale;
     } else {
       const enVoice = pickBestVoice(voices, [/en[-_]GB/i, /en[-_]US/i, /^en/i]);
       if (enVoice) utter.voice = enVoice;
       utter.lang = enVoice ? enVoice.lang : "en-GB";
-      utter.rate = 0.88;
+      utter.rate = 0.96 * speedScale;
     }
 
     utter.pitch = 1.02;
+    if (typeof options.onEnd === "function") {
+      utter.onend = () => options.onEnd();
+    }
+    if (typeof options.onError === "function") {
+      utter.onerror = (e) => options.onError(e);
+    }
     window.speechSynthesis.speak(utter);
-  } catch {}
+  } catch (err) {
+    if (typeof options.onError === "function") options.onError(err);
+  }
 }
 
-export function speakText(text, lang = "zh-HK") {
-  const clean = String(text || "").trim();
-  if (!ttsEnabled || !clean) return;
+export function stopSpeaking() {
+  ttsSpeakSeq++;
+  if (ttsAudio) {
+    try {
+      ttsAudio.onended = null;
+      ttsAudio.onerror = null;
+      ttsAudio.pause();
+    } catch {}
+  }
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch {}
+  }
+}
+
+export function speakTextWithCallbacks(text, lang = "zh-HK", options = {}) {
+  const clean = stripEmojis(text);
+  if (!ttsEnabled || !clean) {
+    if (typeof options.onEnd === "function") options.onEnd();
+    return;
+  }
   const seq = ++ttsSpeakSeq;
+  const speedScale = Number(options.playbackRate) || 1.0;
 
   if ("speechSynthesis" in window) {
     try { window.speechSynthesis.cancel(); } catch {}
@@ -223,22 +261,36 @@ export function speakText(text, lang = "zh-HK") {
 
   try {
     const a = ensureTtsAudio();
-    try { a.pause(); } catch {}
-    a.onerror = () => {
-      if (seq === ttsSpeakSeq) speakWebSpeechFallback(clean, lang);
+    try {
+      a.onended = null;
+      a.onerror = null;
+      a.pause();
+    } catch {}
+    a.onended = () => {
+      if (seq === ttsSpeakSeq && typeof options.onEnd === "function") {
+        options.onEnd();
+      }
     };
-    a.src = `/api/tts?text=${encodeURIComponent(clean)}&lang=${encodeURIComponent(lang)}`;
+    a.onerror = () => {
+      if (seq === ttsSpeakSeq) speakWebSpeechFallback(clean, lang, options);
+    };
+    a.src = `/api/tts?text=${encodeURIComponent(clean)}&lang=${encodeURIComponent(lang)}&v=3`;
+    a.playbackRate = speedScale;
     const playPromise = a.play();
     if (playPromise && typeof playPromise.catch === "function") {
       playPromise.catch((err) => {
         if (seq !== ttsSpeakSeq) return;
         if (err && err.name === "AbortError") return;
-        speakWebSpeechFallback(clean, lang);
+        speakWebSpeechFallback(clean, lang, options);
       });
     }
   } catch {
-    speakWebSpeechFallback(clean, lang);
+    speakWebSpeechFallback(clean, lang, options);
   }
+}
+
+export function speakText(text, lang = "zh-HK") {
+  speakTextWithCallbacks(text, lang, { playbackRate: 1.0 });
 }
 
 // Ascending Pentatonic Combo Chimes (C5 -> D5 -> E5 -> G5 -> A5 -> C6 -> D6 -> E6)

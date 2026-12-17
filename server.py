@@ -39,9 +39,10 @@ class QuestRequestHandler(SimpleHTTPRequestHandler):
 
     def end_headers(self):
         # Ensure fresh JS/HTML during active updates
-        if self.path.startswith("/api/tts"):
+        path = getattr(self, "path", "")
+        if path.startswith("/api/tts"):
             self.send_header("Cache-Control", "public, max-age=86400")
-        elif self.path.startswith("/api/"):
+        elif path.startswith("/api/"):
             self.send_header("Cache-Control", "no-store")
         else:
             self.send_header("Cache-Control", "no-cache")
@@ -107,9 +108,31 @@ class QuestRequestHandler(SimpleHTTPRequestHandler):
                 self.end_headers()
                 self.wfile.write(b'{"error":"tts_unavailable"}')
                 return
+            total = len(mp3)
+            range_header = self.headers.get("Range")
+            if range_header and range_header.startswith("bytes="):
+                try:
+                    spec = range_header[6:].split(",")[0].strip()
+                    start_s, end_s = spec.split("-", 1)
+                    start = int(start_s) if start_s else 0
+                    end = int(end_s) if end_s else total - 1
+                    start = max(0, min(start, total - 1))
+                    end = max(start, min(end, total - 1))
+                    chunk = mp3[start : end + 1]
+                    self.send_response(206)
+                    self.send_header("Content-Type", "audio/mpeg")
+                    self.send_header("Accept-Ranges", "bytes")
+                    self.send_header("Content-Range", f"bytes {start}-{end}/{total}")
+                    self.send_header("Content-Length", str(len(chunk)))
+                    self.end_headers()
+                    self.wfile.write(chunk)
+                    return
+                except Exception:
+                    pass
             self.send_response(200)
             self.send_header("Content-Type", "audio/mpeg")
-            self.send_header("Content-Length", str(len(mp3)))
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Length", str(total))
             self.end_headers()
             self.wfile.write(mp3)
             return

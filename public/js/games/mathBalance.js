@@ -146,7 +146,7 @@ export function mountMathBalanceGame(container, gamePayload, callbacks) {
     container.innerHTML = `
       <div class="game-shell">
         <div class="game-topbar">
-          <button type="button" class="game-back-btn" id="mb-quit">⬅️ 返回</button>
+          <button type="button" class="chunky-btn btn-gray" id="mb-quit">⬅ 返回學園</button>
           <div class="game-progress-wrap">
             <div class="game-progress-text">
               <span>⚖️ 天平數字怪獸 <span class="diff-inline-tag">${esc(diffBadge)}</span></span>

@@ -5,6 +5,7 @@
 
 import { playSfx, speakText, speakTextWithCallbacks, stopSpeaking } from "../audio.js";
 import { createComboTracker } from "../fx.js";
+import { renderStoryIllustration } from "./storyIllustrations.js";
 
 function shuffle(arr) {
   const copy = [...arr];
@@ -310,6 +311,7 @@ export function mountEnglishStoryGame(container, gamePayload, callbacks) {
         ${renderTopBar()}
 
         <div class="est-book-card">
+          <div class="est-illus-banner">${renderStoryIllustration(story)}</div>
           <div class="est-book-header">
             <div class="est-book-emoji">${esc(story.emoji)}</div>
             <div class="est-book-titles">
@@ -464,6 +466,7 @@ export function mountEnglishStoryGame(container, gamePayload, callbacks) {
             <span class="est-theme-tag">${esc(story.emoji)} ${esc(story.title_en)} · 第 ${storyQIdx + 1}/${story.questions.length} 題</span>
             <button type="button" class="mini-btn" id="est-back-story-btn">🎧 重聽故事</button>
           </div>
+          <div class="est-illus-banner compact">${renderStoryIllustration(story)}</div>
 
           <div class="est-question-box">
             <div class="est-q-en-row">
